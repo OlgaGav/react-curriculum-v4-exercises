@@ -7,7 +7,8 @@ import styles from '../StudentWork.module.css';
 export function QuestionItem({ question }) {
   //HINT: use these with controlled form
   const [workingText, setWorkingText] = useState(question.question);
-  const { dispatch } = useContext(SurveyContext);
+  const { dispatch, state } = useContext(SurveyContext);
+  const isEditing = state.ui.editingQuestionId === question.id;
 
   // Helper function to convert type to title case
   const formatQuestionType = (type) => {
@@ -19,8 +20,13 @@ export function QuestionItem({ question }) {
 
   // TODO: Students will add edit functionality here
   const handleEdit = () => {
-    console.log('TODO: Implement edit functionality');
+    console.log(question.question);
     // Hint: Use SET_EDITING_QUESTION action
+    setWorkingText(question.question);
+    dispatch({
+      type: 'SET_EDITING_QUESTION',
+      payload: { questionId: question.id },
+    });
   };
 
   // TODO: Students will add save functionality here
@@ -53,9 +59,22 @@ export function QuestionItem({ question }) {
       </div>
 
       {/* TODO: Students will add conditional controlled form to edit question here */}
+      {isEditing ? (
+        <div className={styles['question-content']}>
+          <input
+            value={workingText}
+            onChange={(e) => setWorkingText(e.target.value)}
+          />
+        </div>
+      ) : (
+        <div className={styles['question-content']}>
+          <h3>{question.question}</h3>
+        </div>
+      )}
+      {/*       
       <div className={styles['question-content']}>
         <h3>{question.question}</h3>
-      </div>
+      </div> */}
 
       {question.type === QUESTION_TYPES.MULTIPLE_CHOICE && (
         <div className={styles['options-section']}>
