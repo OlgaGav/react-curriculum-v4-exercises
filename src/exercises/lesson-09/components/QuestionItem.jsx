@@ -31,8 +31,14 @@ export function QuestionItem({ question }) {
 
   // TODO: Students will add save functionality here
   const handleSave = () => {
-    console.log('TODO: Implement save functionality');
     // Hint: Use UPDATE_QUESTION_TEXT action with workingText
+    dispatch({
+      type: 'UPDATE_QUESTION_TEXT',
+      payload: {
+        id: question.id,
+        newText: workingText,
+      },
+    });
   };
 
   // TODO: Students will add delete functionality here
@@ -49,6 +55,15 @@ export function QuestionItem({ question }) {
         </span>
         <div className={styles['question-actions']}>
           {/* TODO: Students add Edit and Delete buttons here */}
+          {isEditing && (
+            <button
+              type="button"
+              onClick={handleSave}
+              className={styles['edit-btn']}
+            >
+              Save
+            </button>
+          )}
           <button className={styles['edit-btn']} onClick={handleEdit}>
             Edit (TODO)
           </button>
