@@ -43,8 +43,17 @@ export function QuestionItem({ question }) {
 
   // TODO: Students will add delete functionality here
   const handleDelete = () => {
-    console.log('TODO: Implement delete functionality');
     // Hint: Show confirmation dialog, then use DELETE_QUESTION action
+    if (!window.confirm('Are you sure you want to delete this question?')) {
+      return;
+    }
+
+    dispatch({
+      type: 'DELETE_QUESTION',
+      payload: {
+        id: question.id,
+      },
+    });
   };
 
   return (
@@ -59,7 +68,7 @@ export function QuestionItem({ question }) {
             <button
               type="button"
               onClick={handleSave}
-              className={styles['edit-btn']}
+              className={styles['save-btn']}
             >
               Save
             </button>

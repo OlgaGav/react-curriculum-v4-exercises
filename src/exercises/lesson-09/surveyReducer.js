@@ -104,15 +104,22 @@ export function surveyReducer(state, action) {
         ),
         ui: {
           ...state.ui,
-
           editingQuestionId: null,
         },
       };
 
     case 'DELETE_QUESTION':
-      // TODO: Implement this action
-      console.log('TODO: Implement DELETE_QUESTION action');
-      return state;
+      return {
+        ...state,
+        questions: state.questions.filter((q) => q.id !== action.payload.id),
+        ui: {
+          ...state.ui,
+          eidtionQuestionId:
+            state.ui.editingQuestionId === action.payload.id
+              ? null
+              : state.ui.editingQuestionId,
+        },
+      };
 
     default:
       return state;
