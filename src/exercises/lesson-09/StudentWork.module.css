@@ -274,6 +274,24 @@
   background: #e0a800;
 }
 
+.option-save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.option-save-btn:hover {
+  background: #218838;
+}
+
+.option-cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.option-cancel-btn:hover {
+  background: #5a6268;
+}
+
 .option-delete-btn {
   background: #dc3545;
   color: white;
