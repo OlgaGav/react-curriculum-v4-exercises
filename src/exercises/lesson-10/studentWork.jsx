@@ -52,7 +52,9 @@ export default function StudentWork() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/products/:id" element={<ProductDetails />} />
 
-          {user.isLoggedIn && <Route path="/account" element={<Account />} />}
+          {user.isLoggedIn && (
+            <Route path="/account" element={<Account user={user} />} />
+          )}
 
           <Route path="*" element={<NotFound />} />
         </Routes>

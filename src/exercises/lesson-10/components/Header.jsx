@@ -22,7 +22,7 @@ export default function Header({ user }) {
         >
           History API (MDN)
         </a>
-        <NavLink style={navLinkStyles} to="/lessons/lesson-10">
+        <NavLink style={navLinkStyles} to="/lessons/lesson-10" end>
           Home
         </NavLink>
         <NavLink style={navLinkStyles} to="/lessons/lesson-10/checkout">
