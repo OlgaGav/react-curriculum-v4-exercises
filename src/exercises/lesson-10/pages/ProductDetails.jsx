@@ -4,8 +4,6 @@ export default function ProductDetails({ products }) {
   const { id } = useParams();
 
   const product = products.find((p) => p.id === id);
-  console.log(`!!!!!!!!!!!!!!!!!!!`);
-  console.log(product);
 
   return (
     <section>
